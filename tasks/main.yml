@@ -44,6 +44,9 @@
   template:
     src: "monitrc.j2"
     dest: "{{ monit_path }}/monitrc"
+    owner: root
+    group: root
+    mode: "0600"
   notify: reload monit
 
 - name: Create monit nginx config
@@ -77,6 +80,9 @@
   template:
     src: "{{ item }}"
     dest: "{{ monit_path }}/conf.d/{{ item | regex_replace(monit_configuration_pattern, '\\2') }}"
+    owner: root
+    group: root
+    mode: "0600"
   with_items: "{{ monit_configurations.files | map(attribute='path') | list | sort(True) }}"
   notify: reload monit
 
